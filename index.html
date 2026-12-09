@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Shahid Afridi - Developer building tools for automation, testing, and deployment.">
   <title>Shahid Afridi | Portfolio</title>
-    <link rel="canonical" href="https://shahidafridii26.github.io/myportfoliio/">
+  <link rel="canonical" href="https://shahidafridii26.github.io/myportfoliio/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -109,17 +109,17 @@
     .nav-links a.active { color: var(--heading); border-bottom-color: var(--accent); }
 
     /* Three-line menu button: lines turn into an X when open */
-  .menu-toggle {
-  display: none;
-  position: relative;
-  z-index: 210;
-  margin-left: auto; /* push the menu button to the right edge */
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
+    .menu-toggle {
+      display: none;
+      position: relative;
+      z-index: 210;
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
 
     .menu-toggle span,
     .menu-toggle span::before,
@@ -318,15 +318,20 @@
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
       text-align: center;
     }
 
     /* ---------- Large screens ---------- */
     @media (min-width: 1024px) {
+      .container { max-width: 900px; }
     }
 
+    /* ---------- Phones and small tablets: slide-in panel ---------- */
     @media (max-width: 720px) {
       :root { --nav-h: 60px; }
+
       .menu-toggle { display: block; }
 
       .nav-links {
@@ -334,15 +339,19 @@
         top: 0;
         right: 0;
         height: 100vh;
+        width: min(75%, 300px);
         flex-direction: column;
         justify-content: center;
         align-items: stretch;
+        gap: 0;
         padding: 80px 24px 40px;
         background: var(--surface);
         border-left: 1px solid var(--border);
         transform: translateX(100%);
+        visibility: hidden;
         transition: transform 0.3s ease, visibility 0.3s ease;
         z-index: 205;
+      }
 
       .nav-links.open {
         transform: translateX(0);
@@ -351,13 +360,16 @@
 
       .nav-links a {
         display: block;
+        font-size: 1.1rem;
         padding: 16px 0;
         text-align: center;
+        border-bottom: 1px solid var(--border);
       }
 
       .nav-links li:last-child a { border-bottom: none; }
 
       .nav-links a.active { color: var(--accent); border-bottom-color: var(--border); }
+      .nav-links li:last-child a.active { border-bottom-color: transparent; }
 
       .hero { padding: 72px 0 56px; }
       section { padding: 52px 0; }
@@ -436,39 +448,27 @@
     </section>
 
     <section id="about">
-      .nav-links li:last-child a.active { border-bottom-color: transparent; }
-        border-bottom: 1px solid var(--border);
       <div class="container">
         <h2>About</h2>
         <div class="about-text">
           <p>I'm a developer and tech enthusiast who loves building stuff. I work mostly with Python, and I'm learning LLMs and RAG to build smarter tools.</p>
-        font-size: 1.1rem;
           <p>Right now I'm building websites and experimenting with local AI models. I'm always looking for the next thing to build.</p>
         </div>
 
-      }
         <h3 class="sub-heading">Education</h3>
 
         <div class="entry">
-        visibility: hidden;
           <div class="date">2021 – 2024</div>
           <div>
             <h3>B.Tech in Artificial Intelligence and Data Science</h3>
-        gap: 0;
-        width: min(75%, 300px);
             <p class="org">N.B.K.R Institute of Science &amp; Technology · GPA 8.04/10</p>
-
           </div>
         </div>
 
         <div class="entry">
-    /* ---------- Phones and small tablets: slide-in panel ---------- */
           <div class="date">2016 – 2021</div>
           <div>
-      .container { max-width: 900px; }
-      font-size: 0.9rem;
             <h3>Diploma in Mechanical Engineering</h3>
-
             <p class="org">Government Polytechnic College · Siemens / APSSDC automotive courses</p>
           </div>
         </div>
@@ -479,39 +479,31 @@
       <div class="container">
         <h2>Skills</h2>
         <ul class="skill-list">
-
           <li><strong>Languages</strong><span>Python, SQL, JavaScript, HTML, CSS, Bash</span></li>
           <li><strong>Tools</strong><span>Docker, Linux (Ubuntu on WSL), Git, CI/CD fundamentals</span></li>
           <li><strong>Testing</strong><span>pytest, debugging, root-cause analysis, data validation</span></li>
-
           <li><strong>Data</strong><span>Pandas, NumPy, CSV / JSON / XML, system monitoring</span></li>
           <li><strong>AI / ML</strong><span>Ollama, RAG, TensorFlow, recommendation systems</span></li>
         </ul>
-
       </div>
     </section>
-
 
     <section id="projects">
       <div class="container">
         <h2>Projects</h2>
 
-
         <article class="project">
           <h3>Local AI Companion</h3>
           <p class="tech">Python · Ollama · RAG</p>
-
           <p>A chatbot running a local language model with a fixed persona. Retrieval (RAG) is in progress.</p>
           <p class="status-tag">In progress</p>
         </article>
-
 
         <article class="project">
           <h3>Status Island: PC System Monitor</h3>
           <p class="tech">Python · Windows</p>
           <p>A desktop panel showing memory use per app, CPU and memory totals, and whether the camera or microphone is in use.</p>
         </article>
-
 
         <article class="project">
           <h3>Movie Recommendation System</h3>
@@ -561,80 +553,60 @@
           </div>
         </div>
 
-
         <div class="btn-row contact-buttons">
           <a class="btn primary" href="mailto:your-email@example.com">Email</a>
           <a class="btn" href="https://www.linkedin.com/in/shahidafridi26/" target="_blank" rel="noopener">LinkedIn</a>
-
           <a class="btn" href="https://github.com/shahidafridii26" target="_blank" rel="noopener">GitHub</a>
-
         </div>
       </div>
-
     </section>
 
   </main>
 
-
   <footer>
-
     <div class="container">
       <p>© <span id="year"></span> Shahid Afridi</p>
     </div>
-
   </footer>
 
-
   <script>
-
     document.getElementById('year').textContent = new Date().getFullYear();
-
 
     const toggle = document.querySelector('.menu-toggle');
     const navLinks = document.getElementById('nav-links');
     const backdrop = document.getElementById('menu-backdrop');
-
     const links = document.querySelectorAll('.nav-links a');
     const sections = document.querySelectorAll('main section[id]');
-
 
     // Open or close the slide-in menu
     function setMenu(open) {
       navLinks.classList.toggle('open', open);
-
       backdrop.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.style.overflow = open ? 'hidden' : '';
-
     }
 
     toggle.addEventListener('click', () => {
-
       setMenu(!navLinks.classList.contains('open'));
     });
 
-
     // Close by tapping the dimmed area, pressing Esc, or resizing to desktop
     backdrop.addEventListener('click', () => setMenu(false));
-
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') setMenu(false);
     });
 
-
     window.addEventListener('resize', () => {
       if (window.innerWidth > 720) setMenu(false);
     });
-
 
     // Smooth-scroll to a section when a nav link or the logo is clicked
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
         const id = anchor.getAttribute('href').slice(1);
         const target = document.getElementById(id);
-
         if (!target) return;
 
         e.preventDefault();
